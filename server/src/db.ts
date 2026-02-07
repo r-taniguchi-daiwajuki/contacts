@@ -57,6 +57,7 @@ export async function initializeSchema(): Promise<void> {
       ai_insights JSONB,
       tags TEXT[],
       raw_content TEXT,
+      pdf_data BYTEA,
       created_at TIMESTAMP DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS idx_contacts_user_id ON contacts(user_id);
