@@ -15,8 +15,15 @@ console.log('Location:', location);
 
 async function testVertexAI() {
     try {
-        // 画像ファイル読み込み
-        const imagePath = 'C:/Users/daiwa/.gemini/antigravity/brain/98c400f3-e142-4c51-b32b-6d943e06bc76/uploaded_image_1768430780606.jpg';
+        // 画像ファイル読み込み (環境変数またはデフォルトパス)
+        const imagePath = process.env.TEST_IMAGE_PATH || path.join(__dirname, '../test-card.jpg');
+
+        if (!fs.existsSync(imagePath)) {
+            console.error(`❌ テスト用画像が見つかりません: ${imagePath}`);
+            console.log('TEST_IMAGE_PATH 環境変数を設定するか、server/test-card.jpg を配置してください。');
+            return;
+        }
+
         const imageBuffer = fs.readFileSync(imagePath);
         const imageBase64 = imageBuffer.toString('base64');
         console.log('画像読み込み成功:', imagePath);

@@ -203,8 +203,8 @@ export function ContactFormPage() {
 
     // Firebase Storageにアップロード
     const uploadImage = async (): Promise<string> => {
-        if (!imageBase64 || !user) {
-            throw new Error('画像またはユーザー情報がありません');
+        if (!imageBase64 || !user || !storage) {
+            throw new Error('画像、ユーザー情報、またはストレージ設定がありません');
         }
 
         setIsUploading(true);
@@ -333,7 +333,7 @@ export function ContactFormPage() {
                 ...data,
                 image_url: finalImageUrl || `data:image/jpeg;base64,${frontImage || imageBase64}`,
                 tags,
-                ai_insights: aiInsights,
+                ai_insights: aiInsights || undefined,
                 raw_content: rawContent,
                 pdf_data: pdfBase64,
             };
