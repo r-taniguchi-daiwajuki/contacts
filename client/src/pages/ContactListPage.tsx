@@ -5,15 +5,8 @@ import { Link } from 'react-router-dom';
 import { contactsApi } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import {
     Dialog,
     DialogContent,
@@ -25,7 +18,6 @@ import {
 import {
     Plus,
     Search,
-    MoreVertical,
     Trash2,
     Edit,
     LogOut,
@@ -34,7 +26,6 @@ import {
     Phone,
     User
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import type { Contact } from '@/types/contact';
 
 export function ContactListPage() {

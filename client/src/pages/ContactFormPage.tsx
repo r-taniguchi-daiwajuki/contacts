@@ -206,6 +206,9 @@ export function ContactFormPage() {
         if (!imageBase64 || !user) {
             throw new Error('画像またはユーザー情報がありません');
         }
+        if (!storage) {
+            throw new Error('Firebase Storageが初期化されていません');
+        }
 
         setIsUploading(true);
         try {
@@ -333,7 +336,7 @@ export function ContactFormPage() {
                 ...data,
                 image_url: finalImageUrl || `data:image/jpeg;base64,${frontImage || imageBase64}`,
                 tags,
-                ai_insights: aiInsights,
+                ai_insights: aiInsights || undefined,
                 raw_content: rawContent,
                 pdf_data: pdfBase64,
             };

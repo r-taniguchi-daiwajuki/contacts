@@ -24,7 +24,7 @@ export default defineConfig({
   },
   build: {
     commonjsOptions: {
-      include: [/pdfjs-dist/],
+      include: [/pdfjs-dist/, /node_modules/],
     },
   },
 })
