@@ -123,49 +123,40 @@ router.put('/:id', async (req: Request, res: Response) => {
             return res.status(404).json({ error: '連絡先が見つかりません' });
         }
 
-        const result = await pool.query<Contact>(
-            `UPDATE contacts SET
-        last_name = COALESCE($1, last_name),
-        first_name = COALESCE($2, first_name),
-        company_name = COALESCE($3, company_name),
-        position_name = COALESCE($4, position_name),
-        email = COALESCE($5, email),
-        phone_mobile = COALESCE($6, phone_mobile),
-        phone_work = COALESCE($7, phone_work),
-        fax = COALESCE($8, fax),
-        postal_code = COALESCE($9, postal_code),
-        address = COALESCE($10, address),
-        website_url = COALESCE($11, website_url),
-        image_url = COALESCE($12, image_url),
-        memo = COALESCE($13, memo),
-        ai_insights = COALESCE($14, ai_insights),
-        tags = COALESCE($15, tags),
-        raw_content = COALESCE($16, raw_content),
-        pdf_data = COALESCE($17, pdf_data)
-      WHERE id = $18 AND user_id = $19
-      RETURNING *`,
-            [
-                data.last_name,
-                data.first_name,
-                data.company_name,
-                data.position_name,
-                data.email,
-                data.phone_mobile,
-                data.phone_work,
-                data.fax,
-                data.postal_code,
-                data.address,
-                data.website_url,
-                data.image_url,
-                data.memo,
-                data.ai_insights ? JSON.stringify(data.ai_insights) : null,
-                data.tags,
-                data.raw_content,
-                data.pdf_data ? Buffer.from(data.pdf_data, 'base64') : null,
-                id,
-                userId,
-            ]
-        );
+        const fields: string[] = [];
+        const values: any[] = [];
+        let i = 1;
+
+        const allowedFields = [
+            'last_name', 'first_name', 'company_name', 'position_name',
+            'email', 'phone_mobile', 'phone_work', 'fax', 'postal_code',
+            'address', 'website_url', 'image_url', 'memo', 'tags', 'raw_content'
+        ];
+
+        for (const field of allowedFields) {
+            if (field in data) {
+                fields.push(`${field} = $${i++}`);
+                values.push((data as any)[field] ?? null);
+            }
+        }
+
+        if ('ai_insights' in data) {
+            fields.push(`ai_insights = $${i++}`);
+            values.push(data.ai_insights ? JSON.stringify(data.ai_insights) : null);
+        }
+
+        if ('pdf_data' in data) {
+            fields.push(`pdf_data = $${i++}`);
+            values.push(data.pdf_data ? Buffer.from(data.pdf_data, 'base64') : null);
+        }
+
+        if (fields.length === 0) {
+            return res.status(400).json({ error: '更新データがありません' });
+        }
+
+        values.push(id, userId);
+        const query = `UPDATE contacts SET ${fields.join(', ')} WHERE id = $${i++} AND user_id = $${i++} RETURNING *`;
+        const result = await pool.query<Contact>(query, values);
 
         res.json(result.rows[0]);
     } catch (error) {

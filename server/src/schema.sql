@@ -9,12 +9,20 @@ CREATE TABLE IF NOT EXISTS contacts (
   email VARCHAR(255),
   phone_mobile VARCHAR(50),
   phone_work VARCHAR(50),
+  fax VARCHAR(50),
+  postal_code VARCHAR(20),
   address TEXT,
   website_url TEXT,
   image_url TEXT NOT NULL,       -- 名刺画像のURL
+  memo TEXT,
+  ai_insights JSONB,
+  tags TEXT[],
+  raw_content TEXT,
+  pdf_data BYTEA,
   created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- インデックスの作成
 CREATE INDEX IF NOT EXISTS idx_contacts_user_id ON contacts(user_id);
 CREATE INDEX IF NOT EXISTS idx_contacts_created_at ON contacts(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contacts_tags ON contacts USING GIN(tags);

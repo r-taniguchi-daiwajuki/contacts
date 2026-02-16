@@ -33,6 +33,7 @@ export async function pdfToImages(file: File): Promise<string[]> {
             await page.render({
                 canvasContext: context,
                 viewport: viewport,
+                canvas: canvas,
             }).promise;
 
             // Base64に変換（ data:image/jpeg;base64, プレフィックスを除去）
